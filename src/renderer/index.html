@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkDown Reader</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="window-drag">
+          <div class="app-mark">M</div>
+          <div>
+            <div class="app-title">MarkDown Reader</div>
+            <div class="app-subtitle">Podglad dokumentow</div>
+          </div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button class="primary-action" id="chooseFolderButton" type="button" title="Wybierz folder">
+            <span class="icon">+</span>
+            <span>Folder</span>
+          </button>
+          <button class="icon-button" id="refreshButton" type="button" title="Odswiez">
+            <span>&#8635;</span>
+          </button>
+        </div>
+
+        <div class="explorer-header">
+          <span>Eksplorator</span>
+          <span id="folderName">Folder</span>
+        </div>
+
+        <nav class="file-tree" id="fileTree" aria-label="Pliki Markdown"></nav>
+      </aside>
+
+      <main class="reader">
+        <header class="reader-topbar">
+          <div class="file-meta">
+            <div class="file-name" id="currentFileName">Wybierz plik Markdown</div>
+            <div class="file-path" id="currentFilePath">Otworz folder i kliknij dokument po lewej stronie.</div>
+          </div>
+          <div class="reader-actions">
+            <div class="topbar-actions">
+              <span class="status-pill" id="wordCount">0 slow</span>
+              <span class="status-pill" id="fileSize">0 KB</span>
+            </div>
+            <div class="window-controls" aria-label="Kontrolki okna">
+              <button class="window-control" id="minimizeButton" type="button" title="Minimalizuj" aria-label="Minimalizuj">-</button>
+              <button class="window-control" id="maximizeButton" type="button" title="Maksymalizuj" aria-label="Maksymalizuj">[]</button>
+              <button class="window-control close" id="closeButton" type="button" title="Zamknij" aria-label="Zamknij">x</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="content-wrap">
+          <article class="markdown-body empty" id="markdownPreview">
+            <div class="empty-state">
+              <div class="empty-mark">MD</div>
+              <h1>Gotowe do czytania</h1>
+              <p>Wybierz folder z dokumentami, a eksplorator pokaze pliki Markdown i tekstowe.</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

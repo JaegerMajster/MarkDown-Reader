@@ -1,0 +1,62 @@
+{
+  "name": "markdown-reader",
+  "version": "0.1.0",
+  "description": "Dark desktop Markdown reader with a VS Code style folder explorer.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "make:icon": "node scripts/create-icon.js",
+    "package": "npm run make:icon && electron-builder --dir",
+    "pack:win": "npm run make:icon && electron-builder --win --dir",
+    "dist": "npm run make:icon && electron-builder",
+    "dist:win": "npm run make:icon && electron-builder --win nsis",
+    "portable:win": "npm run make:icon && electron-builder --win portable"
+  },
+  "keywords": [
+    "markdown",
+    "reader",
+    "electron"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "marked": "^17.0.5"
+  },
+  "devDependencies": {
+    "electron": "^40.4.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "pl.local.markdown-reader",
+    "productName": "MarkDown Reader",
+    "copyright": "Copyright 2026",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MarkDown Reader",
+      "uninstallDisplayName": "MarkDown Reader"
+    }
+  }
+}
