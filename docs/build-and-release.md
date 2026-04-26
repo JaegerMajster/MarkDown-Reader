@@ -33,6 +33,12 @@ Instalator:
 - tworzy skrot na pulpicie,
 - instaluje aplikacje jako `MarkDown Reader`.
 
+Publiczny asset w GitHub Releases ma nazwe:
+
+```text
+MarkDown.Reader.Setup.0.1.0.exe
+```
+
 ## Wersja portable
 
 ```powershell
@@ -40,6 +46,12 @@ npm run portable:win
 ```
 
 Ta wersja nie wymaga instalacji.
+
+Publiczny asset w GitHub Releases ma nazwe:
+
+```text
+MarkDown.Reader.0.1.0.exe
+```
 
 ## Ikona
 
@@ -61,3 +73,13 @@ Do repozytorium nie powinny trafiac:
 - logi.
 
 Te sciezki sa wpisane w `.gitignore`.
+
+## Publikacja release
+
+Wydania sa publikowane na GitHubie:
+
+```text
+https://github.com/JaegerMajster/MarkDown-Reader/releases
+```
+
+Do release nalezy dolaczac tylko pliki dla uzytkownika koncowego, czyli instalator i wersje portable. Pliki `builder-debug.yml`, `builder-effective-config.yaml` oraz `.blockmap` nie sa wymagane do zwyklego pobrania aplikacji.
