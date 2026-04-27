@@ -20,6 +20,7 @@ Odpowiada za:
 - czytanie tresci plikow,
 - otwieranie linkow zewnetrznych w systemowej przegladarce,
 - systemowe akcje okna: minimalizacja, maksymalizacja i zamkniecie.
+- obsluge pliku przekazanego przez Windows przy otwieraniu dokumentu Markdown.
 
 Proces glowny nie renderuje UI. Udostepnia funkcje rendererowi przez IPC.
 
@@ -48,13 +49,17 @@ Odpowiada za:
 
 - eksplorator plikow,
 - stan wybranego folderu i pliku,
+- zapamietywanie ostatniej sesji w `localStorage`,
 - renderowanie podgladu dokumentu,
+- generowanie spisu tresci z naglowkow dokumentu,
+- wyszukiwanie w aktualnym pliku,
+- otwieranie dokumentu przekazanego przez integracje systemowa,
 - layout aplikacji,
 - obsluge przyciskow UI.
 
 ## Layout
 
-Glowny layout jest zamkniety w wysokosci `100vh`. `body`, `app-shell`, `sidebar` i `reader` maja zablokowany overflow, a przewijanie odbywa sie tylko w `.content-wrap`. Dzieki temu sidebar i gorna belka pozostaja stale widoczne.
+Glowny layout jest zamkniety w wysokosci `100vh`. `body`, `app-shell`, `sidebar` i `reader` maja zablokowany overflow, a przewijanie odbywa sie tylko w `.content-wrap`. Dzieki temu sidebar, gorna belka i prawy panel spisu tresci pozostaja stale widoczne.
 
 ## Bezpieczenstwo
 

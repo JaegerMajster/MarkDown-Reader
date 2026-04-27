@@ -12,6 +12,12 @@ MarkDown Reader to prosta desktopowa aplikacja do wygodnego czytania dokumentacj
 - renderowanie Markdown do HTML,
 - przewijanie tylko tresci dokumentu,
 - stale widoczne menu boczne i gorna belka,
+- zapamietywanie ostatnio otwartego folderu i pliku,
+- prawy panel ze spisem tresci,
+- podswietlanie aktywnej sekcji w trakcie przewijania,
+- wyszukiwanie w aktualnie otwartym pliku,
+- skojarzenie aplikacji z plikami Markdown w Windows,
+- aktualizowanie istniejacej instalacji przy kolejnych wersjach instalatora,
 - kontrolki okna: minimalizacja, maksymalizacja, zamkniecie,
 - budowanie instalatora Windows.
 
@@ -36,10 +42,6 @@ Interfejs jest celowo oszczedny. Aplikacja nie jest edytorem, tylko czytnikiem, 
 
 ## Pomysly na dalszy rozwoj
 
-- wyszukiwarka w aktualnym folderze,
-- spis tresci generowany z naglowkow,
-- historia ostatnio otwieranych folderow,
-- zapamietywanie ostatniego pliku,
 - obsluga lokalnych obrazow z dokumentow Markdown,
 - motywy kolorystyczne,
-- skojarzenie aplikacji z plikami `.md` w Windows.
+- obsluga zakladek dla kilku otwartych dokumentow.

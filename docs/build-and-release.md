@@ -31,12 +31,32 @@ Instalator:
 - pozwala wybrac katalog instalacji,
 - tworzy skrot w menu Start,
 - tworzy skrot na pulpicie,
-- instaluje aplikacje jako `MarkDown Reader`.
+- instaluje aplikacje jako `MarkDown Reader`,
+- rejestruje aplikacje jako przegladarke plikow Markdown.
+
+Rejestrowane rozszerzenia:
+
+- `.md`,
+- `.markdown`,
+- `.mdown`,
+- `.mkdn`.
+
+## Aktualizacje instalatora
+
+Instalator NSIS rozpoznaje poprzednia instalacje po stabilnym `appId` aplikacji. Tego identyfikatora nie nalezy zmieniac po pierwszym publicznym wydaniu:
+
+```json
+"appId": "pl.local.markdown-reader"
+```
+
+Przed zbudowaniem nowego instalatora nalezy podbic `version` w `package.json`. Dzieki temu instalator jest traktowany jako nowsza wersja tej samej aplikacji i aktualizuje istniejaca instalacje zamiast sugerowac osobna kopie.
+
+Konfiguracja instalatora nie pozwala zmieniac katalogu instalacji podczas zwyklej instalacji/aktualizacji. Jezeli potrzebna jest calkowicie czysta instalacja, najpierw odinstaluj aplikacje z Windows, a potem uruchom nowy instalator.
 
 Publiczny asset w GitHub Releases ma nazwe:
 
 ```text
-MarkDown.Reader.Setup.0.1.0.exe
+MarkDown.Reader.Setup.<version>.exe
 ```
 
 ## Wersja portable
@@ -50,7 +70,7 @@ Ta wersja nie wymaga instalacji.
 Publiczny asset w GitHub Releases ma nazwe:
 
 ```text
-MarkDown.Reader.0.1.0.exe
+MarkDown.Reader.<version>.exe
 ```
 
 ## Ikona

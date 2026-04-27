@@ -1,6 +1,6 @@
 {
   "name": "markdown-reader",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dark desktop Markdown reader with a VS Code style folder explorer.",
   "main": "src/main.js",
   "scripts": {
@@ -50,9 +50,22 @@
         }
       ]
     },
+    "fileAssociations": [
+      {
+        "ext": [
+          "md",
+          "markdown",
+          "mdown",
+          "mkdn"
+        ],
+        "name": "Markdown document",
+        "description": "Markdown document",
+        "role": "Viewer"
+      }
+    ],
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
+      "allowToChangeInstallationDirectory": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "MarkDown Reader",

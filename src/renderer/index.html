@@ -13,17 +13,17 @@
           <div class="app-mark">M</div>
           <div>
             <div class="app-title">MarkDown Reader</div>
-            <div class="app-subtitle">Podglad dokumentow</div>
+            <div class="app-subtitle">Podgląd dokumentów</div>
           </div>
         </div>
 
         <div class="sidebar-actions">
-          <button class="primary-action" id="chooseFolderButton" type="button" title="Wybierz folder">
-            <span class="icon">+</span>
-            <span>Folder</span>
+          <button class="primary-action" id="chooseFolderButton" type="button" title="Otwórz folder">
+            <span class="folder-icon" aria-hidden="true"></span>
+            <span>Otwórz folder</span>
           </button>
-          <button class="icon-button" id="refreshButton" type="button" title="Odswiez">
-            <span>&#8635;</span>
+          <button class="icon-button" id="refreshButton" type="button" title="Odśwież">
+            <span aria-hidden="true">&#8635;</span>
           </button>
         </div>
 
@@ -39,30 +39,50 @@
         <header class="reader-topbar">
           <div class="file-meta">
             <div class="file-name" id="currentFileName">Wybierz plik Markdown</div>
-            <div class="file-path" id="currentFilePath">Otworz folder i kliknij dokument po lewej stronie.</div>
+            <div class="file-context" id="currentFileContext">Otwórz folder i kliknij dokument po lewej stronie.</div>
           </div>
+
           <div class="reader-actions">
-            <div class="topbar-actions">
-              <span class="status-pill" id="wordCount">0 slow</span>
-              <span class="status-pill" id="fileSize">0 KB</span>
+            <div class="search-box collapsed" id="searchBox" role="button" tabindex="0" title="Szukaj w pliku" aria-label="Szukaj w pliku">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="searchInput" type="search" placeholder="Szukaj w pliku" autocomplete="off" spellcheck="false">
+              <span class="search-count" id="searchCount">0/0</span>
+              <button class="search-step" id="previousMatchButton" type="button" title="Poprzedni wynik" aria-label="Poprzedni wynik">&lsaquo;</button>
+              <button class="search-step" id="nextMatchButton" type="button" title="Następny wynik" aria-label="Następny wynik">&rsaquo;</button>
             </div>
+
             <div class="window-controls" aria-label="Kontrolki okna">
-              <button class="window-control" id="minimizeButton" type="button" title="Minimalizuj" aria-label="Minimalizuj">-</button>
-              <button class="window-control" id="maximizeButton" type="button" title="Maksymalizuj" aria-label="Maksymalizuj">[]</button>
-              <button class="window-control close" id="closeButton" type="button" title="Zamknij" aria-label="Zamknij">x</button>
+              <button class="window-control minimize" id="minimizeButton" type="button" title="Minimalizuj" aria-label="Minimalizuj"></button>
+              <button class="window-control maximize" id="maximizeButton" type="button" title="Maksymalizuj" aria-label="Maksymalizuj"></button>
+              <button class="window-control close" id="closeButton" type="button" title="Zamknij" aria-label="Zamknij"></button>
             </div>
           </div>
         </header>
 
-        <section class="content-wrap">
-          <article class="markdown-body empty" id="markdownPreview">
-            <div class="empty-state">
-              <div class="empty-mark">MD</div>
-              <h1>Gotowe do czytania</h1>
-              <p>Wybierz folder z dokumentami, a eksplorator pokaze pliki Markdown i tekstowe.</p>
-            </div>
-          </article>
-        </section>
+        <div class="reader-workspace">
+          <section class="content-wrap" id="contentWrap">
+            <article class="markdown-body empty" id="markdownPreview">
+              <div class="empty-state">
+                <div class="empty-mark">MD</div>
+                <h1>Gotowe do czytania</h1>
+                <p>Wybierz folder z dokumentami, a eksplorator pokaże pliki Markdown i tekstowe.</p>
+              </div>
+            </article>
+          </section>
+
+          <aside class="toc-panel" aria-label="Informacje o dokumencie">
+            <section class="toc-section">
+              <div class="side-heading">Spis treści</div>
+              <nav class="toc-list empty" id="tocList">Brak nagłówków</nav>
+            </section>
+          </aside>
+        </div>
+
+        <footer class="reader-footer" aria-label="Statystyki dokumentu">
+          <span><strong id="wordCount">0</strong> słów</span>
+          <span><strong id="lineCount">0</strong> linii</span>
+          <span><strong id="fileSize">0 KB</strong></span>
+        </footer>
       </main>
     </div>
 

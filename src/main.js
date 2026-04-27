@@ -1,10 +1,52 @@
 const { app, BrowserWindow, dialog, ipcMain, shell } = require("electron");
 const path = require("path");
 const fs = require("fs/promises");
+const fsSync = require("fs");
 
 const TEXT_EXTENSIONS = new Set([".md", ".markdown", ".mdown", ".mkdn", ".txt"]);
+const APP_ID = "pl.local.markdown-reader";
+
+app.setAppUserModelId(APP_ID);
 
 let mainWindow;
+let pendingOpenFilePath = findOpenFileArg(process.argv);
+
+function findOpenFileArg(argv) {
+  return argv.find((arg) => {
+    if (!arg || arg.startsWith("--")) {
+      return false;
+    }
+
+    const extension = path.extname(arg).toLowerCase();
+    return TEXT_EXTENSIONS.has(extension) && fsSync.existsSync(arg);
+  });
+}
+
+function makeOpenFilePayload(filePath) {
+  if (!filePath) {
+    return null;
+  }
+
+  return {
+    filePath,
+    folderPath: path.dirname(filePath)
+  };
+}
+
+function sendOpenFileRequest(filePath) {
+  const payload = makeOpenFilePayload(filePath);
+
+  if (!payload || !mainWindow) {
+    return;
+  }
+
+  if (mainWindow.isMinimized()) {
+    mainWindow.restore();
+  }
+
+  mainWindow.focus();
+  mainWindow.webContents.send("app:openFileRequest", payload);
+}
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -99,6 +141,12 @@ ipcMain.handle("app:getInitialFolder", async () => {
   return directoryToTree(app.getPath("documents"));
 });
 
+ipcMain.handle("app:consumeStartupFile", () => {
+  const payload = makeOpenFilePayload(pendingOpenFilePath);
+  pendingOpenFilePath = null;
+  return payload;
+});
+
 ipcMain.handle("app:refreshFolder", async (_event, folderPath) => {
   return directoryToTree(folderPath || app.getPath("documents"));
 });
@@ -163,7 +211,28 @@ ipcMain.handle("window:isMaximized", () => {
   return mainWindow.isMaximized();
 });
 
-app.whenReady().then(createWindow);
+const hasSingleInstanceLock = app.requestSingleInstanceLock();
+
+if (!hasSingleInstanceLock) {
+  app.quit();
+} else {
+  app.on("second-instance", (_event, argv) => {
+    const filePath = findOpenFileArg(argv);
+
+    if (filePath) {
+      pendingOpenFilePath = filePath;
+      sendOpenFileRequest(filePath);
+    } else if (mainWindow) {
+      if (mainWindow.isMinimized()) {
+        mainWindow.restore();
+      }
+
+      mainWindow.focus();
+    }
+  });
+
+  app.whenReady().then(createWindow);
+}
 
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") {

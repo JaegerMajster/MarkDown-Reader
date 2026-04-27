@@ -39,6 +39,7 @@ function sanitizeHtml(html) {
 
 contextBridge.exposeInMainWorld("markdownReader", {
   getInitialFolder: () => ipcRenderer.invoke("app:getInitialFolder"),
+  consumeStartupFile: () => ipcRenderer.invoke("app:consumeStartupFile"),
   refreshFolder: (folderPath) => ipcRenderer.invoke("app:refreshFolder", folderPath),
   selectFolder: () => ipcRenderer.invoke("app:selectFolder"),
   readFile: (filePath) => ipcRenderer.invoke("app:readFile", filePath),
@@ -49,6 +50,9 @@ contextBridge.exposeInMainWorld("markdownReader", {
   isWindowMaximized: () => ipcRenderer.invoke("window:isMaximized"),
   onWindowMaximizedChange: (callback) => {
     ipcRenderer.on("window:maximized", (_event, isMaximized) => callback(isMaximized));
+  },
+  onOpenFileRequest: (callback) => {
+    ipcRenderer.on("app:openFileRequest", (_event, payload) => callback(payload));
   },
   renderMarkdown: (markdown) => sanitizeHtml(marked.parse(markdown || ""))
 });
