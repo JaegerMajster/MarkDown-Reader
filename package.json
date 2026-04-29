@@ -11,15 +11,27 @@
     "pack:win": "npm run make:icon && electron-builder --win --dir",
     "dist": "npm run make:icon && electron-builder",
     "dist:win": "npm run make:icon && electron-builder --win nsis",
-    "portable:win": "npm run make:icon && electron-builder --win portable"
+    "portable:win": "npm run make:icon && electron-builder --win portable",
+    "store:win": "npm run make:icon && electron-builder --win appx",
+    "verify:signatures": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-signatures.ps1"
   },
   "keywords": [
     "markdown",
     "reader",
-    "electron"
+    "electron",
+    "hawkmoon-software",
+    "open-source"
   ],
-  "author": "",
+  "author": "Hawkmoon Software",
   "license": "MIT",
+  "homepage": "https://github.com/JaegerMajster/MarkDown-Reader#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JaegerMajster/MarkDown-Reader.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JaegerMajster/MarkDown-Reader/issues"
+  },
   "dependencies": {
     "marked": "^17.0.5"
   },
@@ -30,7 +42,7 @@
   "build": {
     "appId": "pl.local.markdown-reader",
     "productName": "MarkDown Reader",
-    "copyright": "Copyright 2026",
+    "copyright": "Copyright 2026 Hawkmoon Software",
     "directories": {
       "buildResources": "build",
       "output": "release"
@@ -63,6 +75,19 @@
         "role": "Viewer"
       }
     ],
+    "appx": {
+      "applicationId": "MarkDownReader",
+      "identityName": "HawkmoonSoftware.MarkDownReaderbyHawkmoon",
+      "publisher": "CN=92A08443-5A99-461F-B9E9-760655266DE8",
+      "displayName": "MarkDown Reader by Hawkmoon",
+      "publisherDisplayName": "Hawkmoon Software",
+      "backgroundColor": "#111314",
+      "languages": [
+        "pl-PL",
+        "en-US"
+      ],
+      "showNameOnTiles": true
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": false,

@@ -73,6 +73,16 @@ Publiczny asset w GitHub Releases ma nazwe:
 MarkDown.Reader.<version>.exe
 ```
 
+## Paczka Microsoft Store
+
+```powershell
+npm run store:win
+```
+
+Ta komenda buduje paczke `appx` przeznaczona do procesu publikacji w Microsoft Store. Dla Store paczka nie musi byc podpisana lokalnym certyfikatem; Store podpisuje ja podczas procesu publikacji.
+
+Przed finalnym uploadem trzeba upewnic sie, ze wartosci `Package/Identity/Name` i `Package/Identity/Publisher` z Partner Center zgadzaja sie z manifestem paczki. Szczegoly sa w [Microsoft Store](microsoft-store.md).
+
 ## Ikona
 
 Ikona jest generowana przez:
@@ -103,3 +113,13 @@ https://github.com/JaegerMajster/MarkDown-Reader/releases
 ```
 
 Do release nalezy dolaczac tylko pliki dla uzytkownika koncowego, czyli instalator i wersje portable. Pliki `builder-debug.yml`, `builder-effective-config.yaml` oraz `.blockmap` nie sa wymagane do zwyklego pobrania aplikacji.
+
+## Weryfikacja podpisow
+
+Przed publikacja publicznego release sprawdz podpisy plikow:
+
+```powershell
+npm run verify:signatures
+```
+
+Jezeli wynik pokazuje `NotSigned`, Windows Smart App Control moze zablokowac aplikacje na komputerach uzytkownikow. Szczegoly sa w [Podpisywanie Windows](windows-code-signing.md).

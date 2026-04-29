@@ -2,6 +2,8 @@
 
 Desktopowa aplikacja Windows do czytania plikow Markdown w ciemnym interfejsie. Projekt jest zbudowany w Electronie i dziala jak normalna aplikacja: mozna ja zainstalowac, uruchamiac z menu Start oraz przypiac do paska zadan.
 
+Projekt jest rozwijany jako open source przez **Hawkmoon Software**.
+
 ## Pobieranie
 
 Gotowe pliki dla Windows sa dostepne w sekcji [GitHub Releases](https://github.com/JaegerMajster/MarkDown-Reader/releases).
@@ -61,4 +63,8 @@ Pliki wynikowe trafiaja do katalogu `release`.
 - [Opis projektu](docs/project-overview.md)
 - [Architektura](docs/architecture.md)
 - [Budowanie i wydania](docs/build-and-release.md)
+- [Microsoft Store](docs/microsoft-store.md)
+- [Podpisywanie Windows](docs/windows-code-signing.md)
+- [Prywatnosc](PRIVACY.md)
+- [Hawkmoon Software Publishing](docs/hawkmoon-publishing.md)
 - [Historia wydan](docs/release-notes.md)
